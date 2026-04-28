@@ -1,0 +1,100 @@
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.dest-card {
+  position: relative; border-radius: var(--radius-lg);
+  overflow: hidden; height: 340px; display: block;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  /* 3D tilt handled by JS — add smooth transition back */
+  transition: box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.dest-card:hover { box-shadow: 0 32px 64px rgba(0,0,0,0.2); }
+
+/* Ken Burns image zoom + pan */
+.dest-img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94),
+              filter 0.5s ease;
+  transform-origin: center;
+}
+.dest-card:hover .dest-img {
+  transform: scale(1.12) translate(-2%, -1%);
+  filter: brightness(0.85);
+}
+
+/* Dark overlay — slides up from bottom on hover */
+.dest-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(24,30,75,0.92) 0%, rgba(24,30,75,0.15) 55%, transparent 100%);
+  display: flex; align-items: flex-end; padding: 24px;
+  transition: background 0.45s ease;
+}
+.dest-card:hover .dest-overlay {
+  background: linear-gradient(to top, rgba(24,30,75,0.95) 0%, rgba(24,30,75,0.4) 70%, rgba(24,30,75,0.1) 100%);
+}
+
+.dest-info { color: white; }
+.dest-name {
+  font-size: 22px; font-family: var(--font-volkhov); margin-bottom: 3px;
+  transform: translateY(6px); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.dest-card:hover .dest-name { transform: translateY(0); }
+
+.dest-country {
+  font-size: 13px; opacity: 0.8; margin-bottom: 10px;
+  transform: translateY(8px); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1) 0.05s;
+}
+.dest-card:hover .dest-country { transform: translateY(0); }
+
+.dest-count {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  background: rgba(241,165,1,0.92); color: white;
+  padding: 4px 12px; border-radius: 20px; letter-spacing: 0.5px;
+  transform: translateY(10px); opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1) 0.1s, opacity 0.4s ease 0.1s;
+}
+.dest-card:hover .dest-count { transform: translateY(0); opacity: 1; }
+
+/* Explore CTA that slides up on hover */
+.dest-explore {
+  display: inline-block; margin-top: 10px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1px;
+  color: var(--secondary); text-transform: uppercase;
+  transform: translateY(14px); opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1) 0.15s, opacity 0.4s ease 0.15s;
+}
+.dest-card:hover .dest-explore { transform: translateY(0); opacity: 1; }
+
+.dest-season {
+  position: absolute; top: 14px; right: 14px;
+  background: rgba(255,255,255,0.88); color: var(--text-dark);
+  font-size: 11px; font-weight: 600; padding: 5px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.6);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.dest-card:hover .dest-season { transform: translateY(-3px); }
+
+/* Colored glow halo on hover */
+.dest-card::after {
+  content: '';
+  position: absolute; inset: 0; border-radius: var(--radius-lg);
+  box-shadow: inset 0 0 0 2px rgba(241,165,1,0);
+  transition: box-shadow 0.4s ease;
+  pointer-events: none;
+}
+.dest-card:hover::after {
+  box-shadow: inset 0 0 0 2px rgba(241,165,1,0.5);
+}
+
+@media (max-width: 1024px) { .dest-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px)  {
+  .dest-grid { grid-template-columns: 1fr; }
+  .dest-card { height: 260px; }
+}
